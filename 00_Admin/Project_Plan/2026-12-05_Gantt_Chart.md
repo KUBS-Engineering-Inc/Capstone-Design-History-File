@@ -40,7 +40,7 @@ gantt
 ## Timeline
 
 ```mermaid
-%%{init: {'theme': 'base', 'gantt': {'topAxis': true},
+%%{init: {'theme': 'base', 'gantt': {'topAxis': true, 'useWidth': 1800, 'useMaxWidth': false, 'leftPadding': 160},
   'themeCSS': '.section { opacity: 1; }',
   'themeVariables': {
   'sectionBkgColor': '#e6e6e6', 'altSectionBkgColor': '#ffffff', 'sectionBkgColor2': '#e6e6e6',
@@ -55,6 +55,7 @@ gantt
     title Team 12 Capstone Plan
     dateFormat YYYY-MM-DD
     axisFormat %b %d
+    tickInterval 1week
     todayMarker on
 
     section Course Deadlines
@@ -105,6 +106,7 @@ gantt
     Demo Work and DHF Task Assignment       :milestone, im6, 2026-11-28, 0d
     Final Demo Timings and Recordings       :milestone, im7, 2026-12-02, 0d
     Final Demo Practice                     :milestone, im8, 2026-12-03, 0d
+    Plan Winter Semester                    :milestone, im10, 2026-12-11, 0d
 
     section Milestones
     M0 Timeline & Project Planning (S)      :done, m0, 2026-09-26, 2026-10-02

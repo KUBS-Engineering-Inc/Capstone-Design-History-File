@@ -1,18 +1,47 @@
 # Preliminary Gantt Chart
 **Revision Date:** 2026-12-05
-**Source:** [Milestone 0](../Stakeholder_Milestones/Markdown_Files/Milestone_0.md) (original fall plan, 2026-10-02), meeting notes in `02_Meetings/` (actual meeting dates)
 
-This chart shows the original fall plan: tasks, owners and course deadlines from Milestone 0, and prep time for each course deliverable. Meetings are shown on the dates they actually happened. The current plan and progress are in the [Gantt Chart](2026-12-05_Gantt_Chart.md).
 
 ## How to Read This
 - B = Baoze, K = Kyle, S = Seaya, U = Ursula. Tasks with no initials belong to everyone. Owners are as assigned in Milestone 0.
-- Milestone 0 gives dates per milestone, not per task, so each task spans the milestone it belongs to. Task details are in Milestone 0 and the [Fall Work Breakdown](2026-10-02_Fall_Work_Breakdown.md).
-- Diamonds are course deadlines and milestone ends. Bars in Course Deadlines are prep time for each deliverable, separate from milestone work.
+
+## Legend
+
+```mermaid
+%%{init: {'theme': 'base', 'gantt': {'topAxis': false},
+  'themeCSS': '.section { opacity: 1; } .tick { display: none; }',
+  'themeVariables': {
+  'sectionBkgColor': '#e6e6e6', 'altSectionBkgColor': '#ffffff', 'sectionBkgColor2': '#e6e6e6',
+  'taskBkgColor': '#a3d9f8', 'taskBorderColor': '#3182bd',
+  'activeTaskBkgColor': '#fdd835', 'activeTaskBorderColor': '#f9a825',
+  'doneTaskBkgColor': '#3182bd', 'doneTaskBorderColor': '#3182bd',
+  'critBkgColor': '#ef9a9a', 'critBorderColor': '#c62828',
+  'taskTextColor': '#000000', 'taskTextDarkColor': '#000000',
+  'taskTextOutsideColor': '#000000'
+}}}%%
+gantt
+    title Legend
+    dateFormat YYYY-MM-DD
+    axisFormat %b
+    todayMarker off
+
+    section Status
+    Done on time                            :done, lg1, 2026-01-01, 30d
+    Done late [Late]                        :crit, done, lg2, 2026-01-01, 30d
+    Done early [Early]                      :done, lg3, 2026-01-01, 30d
+    In progress                             :active, lg4, 2026-01-01, 30d
+    In progress, past planned end [Late]    :crit, active, lg5, 2026-01-01, 30d
+    Not started, past planned end [Late]    :lg10, 2026-01-01, 30d
+    Dropped [Dropped]                       :crit, lg6, 2026-01-01, 30d
+    Planned, not started                    :lg7, 2026-01-01, 30d
+    Not in original plan [Added]            :lg8, 2026-01-01, 30d
+    Deadline, meeting or milestone end      :milestone, lg9, 2026-01-15, 0d
+```
 
 ## Timeline
 
 ```mermaid
-%%{init: {'theme': 'base', 'gantt': {'topAxis': true},
+%%{init: {'theme': 'base', 'gantt': {'topAxis': true, 'useWidth': 1800, 'useMaxWidth': false, 'leftPadding': 160},
   'themeCSS': '.section { opacity: 1; }',
   'themeVariables': {
   'sectionBkgColor': '#e6e6e6', 'altSectionBkgColor': '#ffffff', 'sectionBkgColor2': '#e6e6e6',
@@ -27,6 +56,7 @@ gantt
     title Team 12 Capstone Plan (Preliminary)
     dateFormat YYYY-MM-DD
     axisFormat %b %d
+    tickInterval 1week
     todayMarker on
 
     section Course Deadlines
