@@ -194,18 +194,60 @@ gantt
 ```
 
 ## Changes Since Last Gantt Chart
-Compared with the [Preliminary Gantt Chart](2026-10-02_Preliminary_Gantt_Chart.md):
+Compared with the [Preliminary Gantt Chart](2026-10-02_Preliminary_Gantt_Chart.md).
 
-- **Throwaway tests ran late.** Planned for M2 (Oct 24 to Nov 6); actually built Nov 7 to Nov 17, overlapping M3.
-- **No prototypes yet.** M3 planned prototypes for each component; the work stayed at throwaway-test level. Vessel detection and CSA was done early, as part of the M2 throwaway tests. Test harness implementation started early, in the middle of M2, and was refined through M3.
-- **Late, still to do:** Velocity and pulsatility metrics (in progress). Tracking diameter across frames, tracking CSA across frames and the overlay prototype on the FMD video (not started).
-- **M4 not started.** None of the Final Implementation Plan tasks have started, so M4 is running past its Dec 4 end.
-- **PhysioMerge recon not done.** We have not received the PhysioMerge code yet, so recon is incomplete. We requested the code, and Taha tested Danny Green's software, between M1 and M2. The integration spec (K) was finished Oct 26, just after M1.
-- **UI design changed approach.** Wireframes ran late; for M3 we used the [UI flow shorthand](https://signalvnoise.com/posts/1926-a-shorthand-for-designing-ui-flows) instead. Figma was dropped. UI mockups were made in Excalidraw from Graded Advisor Meeting 2 (Nov 26) to the POC demo (Dec 3).
-- **Dropped:** Timeline throwaway test (B). Test harness requirements. Automatic region detection prototype (S). Isolating the ultrasound cursor (S, B; previously "Isolate Green Placement Box"). Figma overlay (B, S).
-- **Owner changes:** Image processing requirements, S to B. Hardware constraints, B to K. Test dataset and ground truth, B, U and K to B. Validation test plan, U to B. Test harness design and implementation, U and S to B. Defining UI states, B to S. Vessel detection and CSA, K and B to B. PhysioMerge recon and integration spec, K and B to K.
-- **Added:** Alternative software research. FloWave.US and Doppler mean velocity research, following Dr. Baraa's input at the 2026-11-09 meeting. Enumerating the specific test cases needed (K, in M3), and recording the error and transition states at the 2026-11-23 Taha meeting. Frame extraction tool (B), view classification throwaway test (B), throwaway test READMEs, envelope method comparison (U), FloWave.US envelope cross-check (B).
-- **Advisors:** Software advisor/TA changed from Mohamad to Melvin.
-- **PR2 returned.** PR2 came back as a fail on Nov 3. We met to plan the revision and resubmitted on Nov 12.
-- **DHF returned twice.** First on Nov 14; we made fixes and got further feedback on Nov 20. DHF revision has been ongoing since Nov 25, with fix tasks assigned at the Nov 28 internal meeting.
-- **Meetings:** Added prep time before each stakeholder and advisor meeting, and a row for internal team meetings.
+### Schedule
+- **Throwaway tests:** late. Planned Oct 24 to Nov 6; built Nov 7 to Nov 17.
+- **Vessel Detection and CSA:** early. Done Nov 5 to Nov 8, as part of the M2 throwaway tests.
+- **Implement and Verify Test Harness:** early. Started mid-M2 (Oct 31) and refined through M3.
+- **PhysioMerge Integration Spec:** late. Finished Oct 26, just after M1.
+- **UI Flow Wireframes:** late. Planned for M2; done Nov 7 to Nov 26.
+
+### Still to Do (Late)
+- **In progress:** Velocity and Pulsatility Metrics.
+- **Not started:** Track Diameter Across Frames, Track CSA Across Frames, Overlay Prototype on FMD Video.
+- **Not started:** all 7 Final Implementation Plan tasks, so M4 is running past its Dec 4 end.
+- **Blocked:** PhysioMerge Recon, until we receive the PhysioMerge code.
+
+### Dropped
+- **Timeline Throwaway Test:** considered redundant.
+- **Isolate Ultrasound Cursor** (previously "Isolate Green Placement Box"): considered redundant.
+- **Test Harness Requirements:** not necessary.
+- **Automatic Region Detection Prototype:** not needed.
+- **Figma Overlay:** replaced by the UI flow shorthand and Excalidraw mockups.
+
+### Added
+- **Research:** Alternative Software Research; FloWave.US and Doppler Mean Velocity Research, following Dr. Baraa's input at the Nov 9 meeting.
+- **Test data:** Enumerate Required Test Cases (K, during M3); Record Error and Transition States (Nov 23 Taha meeting).
+- **Throwaway tests and tools:** Frame Extraction Tool, View Classification Throwaway Test, Throwaway Test READMEs, Envelope Method Comparison, FloWave.US Envelope Cross-Check.
+- **PhysioMerge:** Request PhysioMerge Code; Taha Tests Danny Green Software.
+- **UI:** Excalidraw UI Mockups (Nov 26 to Dec 3).
+- **Course feedback:** PR2 Revision, DHF Fixes, DHF Revision.
+
+### Owner Changes
+| Task | Planned | Actual |
+| --- | --- | --- |
+| Image Processing Requirements | S | B |
+| Hardware Constraints | B | K |
+| Preliminary Test Dataset and Ground Truth | B, U, K | B |
+| Validation Test Plan | U | B |
+| Test Harness Design | U, S | B |
+| Implement and Verify Test Harness | S, U | B |
+| Define UI States | B | S |
+| Vessel Detection and CSA | K, B | B |
+| PhysioMerge Recon | K, B | K |
+| PhysioMerge Integration Spec | K, B | K |
+
+### Approach Changes
+- **No prototypes in M3.** M3 planned a prototype for each component; the work stayed at throwaway-test level.
+- **UI design method.** Instead of Figma, we used the [UI flow shorthand](https://signalvnoise.com/posts/1926-a-shorthand-for-designing-ui-flows) for M3, then Excalidraw mockups before the POC demo.
+- **PhysioMerge.** Recon is waiting on the PhysioMerge code, which we requested between M1 and M2. Taha tested Danny Green's software in the meantime.
+
+### Course Feedback
+- **PR2:** returned as a fail on Nov 3. We met to plan the revision and resubmitted Nov 12.
+- **DHF:** returned Nov 14, fixed, then further feedback Nov 20. Revision ongoing since Nov 25; fix tasks assigned at the Nov 28 internal meeting.
+
+### Meetings and Advisors
+- **Software advisor/TA:** changed from Mohamad to Melvin.
+- **Prep time:** added before each stakeholder and advisor meeting and each course deadline.
+- **Internal meetings:** added as their own section.
