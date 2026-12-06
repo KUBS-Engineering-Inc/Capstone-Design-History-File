@@ -66,5 +66,40 @@ def update_readme():
     else:
         print("No changes needed in README.md.")
 
+def update_gantt_list():
+    """Lists the dated Gantt charts in the Project Plan README, newest first."""
+    folder = os.path.join("00_Admin", "Project_Plan")
+    readme_path = os.path.join(folder, "README.md")
+    if not os.path.exists(readme_path):
+        print(f"{readme_path} not found!")
+        return
+
+    charts = sorted(
+        (f for f in os.listdir(folder)
+         if re.match(r"^\d{4}-\d{2}-\d{2}_.*Gantt_Chart\.md$", f)),
+        reverse=True,
+    )
+
+    lines = []
+    for i, f in enumerate(charts):
+        date = f[:10]
+        name = f[11:-3].replace("_", " ")
+        latest = " (latest)" if i == 0 else ""
+        lines.append(f"- [{date} {name}]({f}){latest}")
+
+    with open(readme_path, "r", encoding="utf-8") as fh:
+        content = fh.read()
+
+    pattern = r"(<!-- GANTT_LIST_START -->)([\s\S]*?)(<!-- GANTT_LIST_END -->)"
+    new_content = re.sub(pattern, lambda m: f"{m.group(1)}\n" + "\n".join(lines) + f"\n{m.group(3)}", content)
+
+    if new_content != content:
+        with open(readme_path, "w", encoding="utf-8") as fh:
+            fh.write(new_content)
+        print(f"{readme_path} Gantt chart list updated successfully.")
+    else:
+        print(f"No changes needed in {readme_path}.")
+
 if __name__ == "__main__":
     update_readme()
+    update_gantt_list()

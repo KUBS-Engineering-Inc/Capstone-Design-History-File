@@ -23,5 +23,5 @@ jobs:
       - name: Commit updated README back to repo
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "chore: auto-update README folder structure table"
-          file_pattern: "README.md"
+          commit_message: "chore: auto-update README folder table and Gantt chart list"
+          file_pattern: "README.md 00_Admin/Project_Plan/README.md"
