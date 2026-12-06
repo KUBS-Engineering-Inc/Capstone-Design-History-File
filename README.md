@@ -33,6 +33,7 @@ This Design History File is the authoritative record of our engineering design p
   - `Stakeholder_Milestones/`: milestone plans as Markdown (`Markdown_Files/`) and the PDFs generated from them (`PDF_Outputs/`, built automatically, don't edit).
   - `Env_Testing/`: environment tests.
   - `ToolsInstallationGuide.md`: tools and packages to install.
+  - `Team_Roles_and_Leadership.md`: role allocation, milestone leads, how roles shifted and how coordination was handled.
 - **`01_Background/`**: project facts and research.
   - `Established_Information/MasterDoc.md`: the authoritative record of confirmed project facts. Read this first.
   - `Literature_Review/`: background research.
