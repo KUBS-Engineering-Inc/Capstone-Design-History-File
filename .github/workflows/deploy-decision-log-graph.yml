@@ -28,26 +28,42 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Pushes to non-default branches: trigger a rebuild on the default branch
+  # Pushes to non-default branches: trigger a rebuild on the default branch.
+  # Before this workflow is on the default branch that isn't possible, so the
+  # branch builds and deploys itself instead (dispatched=false). That deploy
+  # needs the branch allowed in Settings -> Environments -> github-pages.
   request-rebuild:
     if: github.event_name == 'push' && github.ref_name != github.event.repository.default_branch
     runs-on: ubuntu-latest
     permissions:
       actions: write
+    outputs:
+      dispatched: ${{ steps.dispatch.outputs.dispatched }}
     steps:
       - name: Trigger deploy on default branch
+        id: dispatch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh workflow run deploy-decision-log-graph.yml \
-            --repo "${{ github.repository }}" \
-            --ref "${{ github.event.repository.default_branch }}"
+          if gh workflow run deploy-decision-log-graph.yml \
+              --repo "${{ github.repository }}" \
+              --ref "${{ github.event.repository.default_branch }}"; then
+            echo "dispatched=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Workflow not on the default branch yet; deploying from this branch instead."
+            echo "dispatched=false" >> "$GITHUB_OUTPUT"
+          fi
 
   build:
+    needs: request-rebuild
+    # always() so this still runs when request-rebuild is skipped (default-branch events)
     if: >-
-      (github.event_name == 'push' && github.ref_name == github.event.repository.default_branch) ||
-      (github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch) ||
-      (github.event_name == 'delete' && github.event.ref_type == 'branch')
+      always() && (
+        (github.event_name == 'push' && github.ref_name == github.event.repository.default_branch) ||
+        (github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch) ||
+        (github.event_name == 'delete' && github.event.ref_type == 'branch') ||
+        (github.event_name == 'push' && needs.request-rebuild.outputs.dispatched == 'false')
+      )
     runs-on: ubuntu-latest
     permissions:
       contents: read
