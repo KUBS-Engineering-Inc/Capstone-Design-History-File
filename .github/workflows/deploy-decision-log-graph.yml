@@ -91,6 +91,9 @@ jobs:
 
   deploy:
     needs: build
+    # always() because build's own dependency (request-rebuild) is skipped on the
+    # default branch, which would otherwise skip this job too
+    if: always() && needs.build.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       pages: write
