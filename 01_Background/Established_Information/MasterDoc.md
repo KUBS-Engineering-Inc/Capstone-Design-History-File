@@ -47,9 +47,6 @@ The software processes ultrasound recordings in two primary views, treating each
     - Recordings are saved as a series of B-mode frames and exported as a cine loop. DICOM viewers show them frame by frame.
     - DICOM toolboxes exist for MATLAB, R, Python and ImageJ.
     - Comparing DICOM and MP4 recordings from the same session would show how much resolution is lost in the Camtasia recording.
-  - Alternative mean velocity methods.
-    - Compare approaches to replace the max envelope ÷ 2 method (e.g. averaging across the full spectrum, intensity-weighted averaging).
-    - Expected final approach: intensity-weighted mean, where brighter (higher-intensity) pixels count more.
 
 ### 1.4 Disciplinary Focus
 
@@ -101,10 +98,11 @@ The software processes ultrasound recordings in two primary views, treating each
   - Bottom graph (waveforms & envelopes).
 - **Angle Correction:** Arteries are sloped. Vertical pixel distance is incorrect for diameter; the algorithm must calculate angle-corrected diameter (must be parallel to the Doppler flow line).
 - **insonnation Angle:** Calculate the insonnation angle relative to the vessel walls.
-- **Waveform Extraction:** Extract the waveform and find the upper, middle, and lower envelope of the Doppler signal.
+- **Waveform Extraction:** Extract the Doppler waveform and two envelopes: the intensity-weighted mean and the max. A lower envelope is not required for now.
 - **Flow Calculation:** Volumetric flow = mean velocity × vessel area.
   - Current lab method: take the max envelope, assume a parabolic velocity profile so the mean is half the peak, then multiply by area.
   - The parabolic assumption breaks down at bifurcations and when the view changes.
+  - **Mean velocity method (for now):** intensity-weighted mean, where brighter (higher-intensity) pixels count more. It replaces max envelope ÷ 2 for flow; max velocity is still reported. It was recommended by Dr. Baraa, lead professor of the Vascular AI Lab, and was checked against FloWave.US's weighted mean in the throwaway tests: on two clean test images it differed by −1.8% and +0.5%, while max ÷ 2 read 36–42% low.
   - Diameter over time and velocity are time-aligned and then multiplied, not averaged separately (e.g. over 3 minutes) and then multiplied.
 - **Event Identification:** Identify systole (pulse up/peak) and diastole. Separate the ECG to detect R peaks.
 - **Pulsatility Index:** (systolic − diastolic) / mean.
@@ -129,7 +127,9 @@ The software processes ultrasound recordings in two primary views, treating each
 - **Invocation:** PM calls our software. We are not called as a package or imported by PM. We act as a black box that takes input and returns output, so other systems could use us the same way.
 - **Output Format:** PM expects a CSV with metadata at the top and the biometric data below, so this is what we return when PM calls us. Danny Green's output follows this structure: top-level metadata, then a header row, then the data rows. The exact format is not yet defined.
 - **PM Reader File:** PM reads each system's output through a Python reader file that defines how to read that system's data. We add a new reader file with the configuration for our output CSV, so PM can use the output once it exists. This is separate from how PM calls our software.
-- **Bad Data:** Process bad data as if it were good ("do what you can"). Don't flag it; PM decides what to do with it.
+- **Bad Data:** Process bad data as if it were good ("do what you can"). Don't flag it in the output; we output our best guess and PM's existing bad-data processing decides what to do with it.
+  - During processing, we still flag cases for the user to check where choosing what should be measured makes the result accurate (e.g. two vessels in view, or the search is in the wrong place), so they can fix them manually.
+  - Values that can't be fixed that way (e.g. edge detection finds nothing) are not flagged.
 - **Video Source:** Our application is not concerned with where the video comes from.
 - **New PM Commands:** If we need a command PM doesn't have, we contribute it directly to PM so everyone benefits. This is expected to be very unlikely, since PM already covers what we need.
 - **Deleted Data:** PM automatically cleans messy data and records whether data was deleted as a true/false flag in the file metadata. PM keeps the log of what was deleted so it can be reviewed later and is never lost. We receive this field and do not log deletions ourselves.
