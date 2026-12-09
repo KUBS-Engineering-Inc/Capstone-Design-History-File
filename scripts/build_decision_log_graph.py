@@ -18,9 +18,19 @@ OUT_DIR = Path("dist")
 OUT_FILE = OUT_DIR / "decision_log_graph.html"
 
 # Table rows: | ID | Date | Category | Decision | Background | Alternatives | Source | Status |
-ROW_RE = re.compile(r"^\|\s*(?:DL|PD)-\d+\s*\|.*\|\s*$", re.MULTILINE)
+# The ID cell may open with an <a id="..."></a> anchor that other rows link to.
+ROW_RE = re.compile(
+    r'^\|\s*(?:<a id="[^"]*"></a>)?\s*(?:DL|PD)-\d+\s*\|.*\|\s*$', re.MULTILINE
+)
 ROW_COLUMNS = 8
 REF_RE = re.compile(r"\b(?:DL|PD)-\d+\b")
+ANCHOR_RE = re.compile(r'<a id="[^"]*"></a>')
+# In-page links like [DL-010](#dl-010) become plain "DL-010": the graph shows text
+LINK_RE = re.compile(r"\[([^\]]*)\]\(#[^)]*\)")
+
+
+def clean_cell(cell: str) -> str:
+    return LINK_RE.sub(r"\1", ANCHOR_RE.sub("", cell)).strip()
 
 
 def parse_decision_log(text: str) -> dict:
@@ -30,7 +40,7 @@ def parse_decision_log(text: str) -> dict:
     possible_idx = text.find("## Possible Decisions")
 
     for match in ROW_RE.finditer(text):
-        cells = [c.strip() for c in match.group(0).strip().strip("|").split("|")]
+        cells = [clean_cell(c) for c in match.group(0).strip().strip("|").split("|")]
         if len(cells) != ROW_COLUMNS:
             print(f"Skipping row with {len(cells)} columns: {cells[0]}")
             continue
