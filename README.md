@@ -8,9 +8,9 @@ This Design History File is the authoritative record of our engineering design p
 
 ## How to Use This DHF
 
-1. Start with `00_Admin/Project_Plan/Gantt_Chart.md` for project status
+1. Start with the newest Gantt chart in `00_Admin/Project_Plan/` (listed in its README) for project status
 2. Check `08_Design_Reviews/` for the latest discussion document
-3. Use `09_Decisions_Log/` to trace important decisions to their evidence
+3. Use `00_Admin/Decision_Log.md` to trace important decisions to their evidence. An interactive version is [here](https://kubs-engineering-inc.github.io/Capstone-Design-History-File/decision_log_graph.html).
 
 ## Folder Structure
 

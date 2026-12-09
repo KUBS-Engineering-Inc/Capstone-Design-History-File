@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KUBS Decision Log Graph</title>
+  <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+  <script src="https://unpkg.com/dagre@0.8.5/dist/dagre.min.js"></script>
+  <script src="https://unpkg.com/cytoscape-dagre@2.5.0/cytoscape-dagre.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --active: #10b981;
+      --superseded: #ef4444;
+      --possible: #f59e0b;
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+
+    input,
+    select,
+    button {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+
+    input {
+      width: 220px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle input {
+      width: auto;
+      accent-color: var(--accent);
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #cy {
+      flex: 1;
+      height: 100%;
+    }
+
+    #drawer {
+      width: 380px;
+      max-width: 90vw;
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      padding: 20px;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    #drawer.open {
+      display: flex;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .badge.active {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--active);
+    }
+
+    .badge.superseded {
+      background: rgba(239, 68, 68, 0.2);
+      color: var(--superseded);
+    }
+
+    .badge.possible {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--possible);
+    }
+
+    .badge.category {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      margin-left: 6px;
+    }
+
+    .field-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field-val {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .link-chip {
+      display: inline-block;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      margin: 2px 4px 2px 0;
+      cursor: pointer;
+    }
+
+    .link-chip:hover {
+      border-color: var(--accent);
+    }
+
+    #tooltip {
+      position: fixed;
+      z-index: 20;
+      max-width: 360px;
+      padding: 10px 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      font-size: 12.5px;
+      line-height: 1.45;
+      pointer-events: none;
+      display: none;
+    }
+
+    #tooltip .tt-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    #tooltip .tt-id {
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    #tooltip .tt-date,
+    #tooltip .tt-status,
+    #tooltip .tt-hint {
+      color: var(--muted);
+    }
+
+    #tooltip .tt-status {
+      margin-top: 6px;
+    }
+
+    #tooltip .tt-hint {
+      margin-top: 6px;
+      font-size: 11px;
+    }
+
+    #tooltip .badge.category {
+      margin-left: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>KUBS Decision Log Graph</h1>
+    <input id="search" type="text" placeholder="Search DL-001, Taha, Doppler..." />
+    <select id="statusFilter">
+      <option value="all">All Statuses</option>
+      <option value="active">Active Only</option>
+      <option value="superseded">Superseded Only</option>
+      <option value="possible">Possible Decisions</option>
+    </select>
+    <select id="categoryFilter">
+      <option value="all">All Categories</option>
+    </select>
+    <select id="edgeFilter">
+      <option value="all">All Connections</option>
+      <option value="connected">Connected Nodes Only</option>
+      <option value="supersedes">Supersedes Chains Only</option>
+    </select>
+    <label class="toggle"><input id="groupToggle" type="checkbox" checked /> Group by category</label>
+    <button id="resetBtn">Reset View</button>
+    <div class="legend">
+      <span><i class="dot" style="background: var(--active)"></i>Active</span>
+      <span><i class="dot" style="background: var(--superseded)"></i>Superseded</span>
+      <span><i class="dot" style="background: var(--possible)"></i>Possible</span>
+      <span>— Supersedes &nbsp; --- References</span>
+    </div>
+  </header>
+
+  <main>
+    <div id="cy"></div>
+    <div id="tooltip"></div>
+    <aside id="drawer">
+      <div class="drawer-header">
+        <div>
+          <strong id="d-id" style="font-size: 18px;"></strong>
+          <span id="d-date" style="color: var(--muted); font-size: 13px; margin-left: 8px;"></span>
+        </div>
+        <button id="closeDrawer">✕</button>
+      </div>
+      <div>
+        <span id="d-badge" class="badge"></span>
+        <span id="d-category" class="badge category"></span>
+      </div>
+      <div>
+        <div class="field-label">Decision</div>
+        <div id="d-decision" class="field-val"></div>
+      </div>
+      <div>
+        <div class="field-label">Background</div>
+        <div id="d-background" class="field-val"></div>
+      </div>
+      <div>
+        <div class="field-label">Alternatives Considered</div>
+        <div id="d-alternatives" class="field-val"></div>
+      </div>
+      <div>
+        <div class="field-label">Source & Status</div>
+        <div id="d-source" class="field-val"></div>
+      </div>
+      <div id="d-links-wrap">
+        <div class="field-label">Directly Connected</div>
+        <div id="d-links"></div>
+      </div>
+      <div id="d-chain-wrap">
+        <div class="field-label">Rest of Chain</div>
+        <div id="d-chain"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const RAW_DATA = __GRAPH_DATA__;
+    const nodeMap = new Map(RAW_DATA.nodes.map(n => [n.id, n]));
+
+    // Branch previews are labelled with the branch name
+    if (RAW_DATA.label) {
+      const tag = document.createElement("span");
+      tag.className = "badge category";
+      tag.textContent = RAW_DATA.label;
+      document.querySelector("header h1").appendChild(tag);
+      document.title = `${document.title} (${RAW_DATA.label})`;
+    }
+
+    const categorySelect = document.getElementById("categoryFilter");
+    (RAW_DATA.categories || []).forEach(c => {
+      const count = RAW_DATA.nodes.filter(n => n.category === c).length;
+      const opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = `${c} (${count})`;
+      categorySelect.appendChild(opt);
+    });
+
+    const elements = [
+      ...RAW_DATA.nodes.map(n => ({
+        data: {
+          id: n.id,
+          label: `${n.id}\n${n.decision.slice(0, 38)}${n.decision.length > 38 ? "…" : ""}`,
+          kind: n.kind,
+          category: n.category,
+          raw: n
+        }
+      })),
+      ...RAW_DATA.edges.map((e, i) => ({
+        data: {
+          id: `e-${i}`,
+          source: e.source,
+          target: e.target,
+          type: e.type
+        }
+      }))
+    ];
+
+    const DAGRE_LAYOUT = {
+      name: "dagre",
+      rankDir: "LR",
+      nodeSep: 35,
+      rankSep: 90,
+      padding: 30
+    };
+
+    // Swimlane spacing when grouped by category
+    const LANE = { colWidth: 215, rowHeight: 62, gap: 70 };
+    const groupToggle = document.getElementById("groupToggle");
+    const groupId = c => `group:${c}`;
+    const decisionNodes = () => cy.nodes().not(".group");
+    const isShown = ele => ele.style("display") !== "none";
+
+    const cy = cytoscape({
+      container: document.getElementById("cy"),
+      elements,
+      style: [
+        {
+          selector: "node",
+          style: {
+            "shape": "round-rectangle",
+            "width": 175,
+            "height": 48,
+            "padding": "8px",
+            "label": "data(label)",
+            "text-wrap": "wrap",
+            "text-max-width": 160,
+            "font-size": 11,
+            "color": "#f8fafc",
+            "text-valign": "center",
+            "text-halign": "center",
+            "background-color": "#1e293b",
+            "border-width": 2,
+            "border-color": "#10b981"
+          }
+        },
+        {
+          selector: 'node[kind = "superseded"]',
+          style: {
+            "border-color": "#ef4444",
+            "opacity": 0.72
+          }
+        },
+        {
+          selector: 'node[kind = "possible"]',
+          style: {
+            "border-color": "#f59e0b",
+            "border-style": "dashed"
+          }
+        },
+        {
+          selector: "edge",
+          style: {
+            "width": 1.8,
+            "line-color": "#64748b",
+            "target-arrow-color": "#64748b",
+            "target-arrow-shape": "triangle",
+            "curve-style": "bezier",
+            "line-style": "dashed"
+          }
+        },
+        {
+          selector: 'edge[type = "supersedes"]',
+          style: {
+            "width": 2.5,
+            "line-color": "#ef4444",
+            "target-arrow-color": "#ef4444",
+            "line-style": "solid"
+          }
+        },
+        {
+          // Category swimlane (compound parent) shown when grouping is on
+          selector: "node.group",
+          style: {
+            "shape": "round-rectangle",
+            "label": "data(label)",
+            "font-size": 18,
+            "font-weight": 600,
+            "color": "#94a3b8",
+            "text-valign": "center",
+            "text-halign": "left",
+            "text-margin-x": -14,
+            "background-color": "#1e293b",
+            "background-opacity": 0.35,
+            "border-width": 1,
+            "border-color": "#334155",
+            "border-style": "solid",
+            "padding": "22px",
+            "opacity": 1
+          }
+        },
+        {
+          selector: ".dimmed",
+          style: { "opacity": 0.14 }
+        },
+        {
+          selector: ".highlighted",
+          style: {
+            "border-width": 3,
+            "border-color": "#38bdf8",
+            "opacity": 1
+          }
+        },
+        {
+          // The clicked decision, so it stands out from the rest of its chain
+          selector: "node.selected",
+          style: {
+            "border-width": 4,
+            "border-color": "#f8fafc"
+          }
+        }
+      ],
+      // Placeholder; the real layout runs below (lanes by default, dagre when ungrouped)
+      layout: { name: "preset" }
+    });
+
+    function openNode(id) {
+      const node = cy.getElementById(id);
+      if (!node || !node.length) return;
+      const d = node.data("raw");
+      if (!d) return; // category lane box, not a decision
+
+      // Lane boxes are never dimmed: a compound's opacity also fades its children
+      cy.elements().not(".group").removeClass("highlighted selected").addClass("dimmed");
+      const chain = chainOf(node);
+      chain.removeClass("dimmed").addClass("highlighted");
+      node.addClass("selected");
+
+      document.getElementById("d-id").textContent = d.id;
+      document.getElementById("d-date").textContent = d.date;
+      const badge = document.getElementById("d-badge");
+      badge.textContent = d.kind;
+      badge.className = `badge ${d.kind}`;
+      document.getElementById("d-category").textContent = d.category;
+
+      document.getElementById("d-decision").textContent = d.decision;
+      document.getElementById("d-background").textContent = d.background;
+      document.getElementById("d-alternatives").textContent = d.alternatives;
+      document.getElementById("d-source").textContent = `${d.source} — ${d.status}`;
+
+      // Chips: direct neighbours, then the rest of the chain in date order
+      const byDate = (a, b) =>
+        a.data("raw").date.localeCompare(b.data("raw").date) || a.id().localeCompare(b.id());
+      const neighbors = node.neighborhood("node").filter(isShown).sort(byDate);
+      const further = chain.nodes().difference(neighbors).difference(node).sort(byDate);
+      fillChips(document.getElementById("d-links"), neighbors);
+      fillChips(document.getElementById("d-chain"), further);
+
+      // Remember the view from before the first click; stepping between nodes keeps it
+      if (!savedView) savedView = { zoom: cy.zoom(), pan: { ...cy.pan() } };
+
+      document.getElementById("drawer").classList.add("open");
+      cy.resize(); // the drawer narrows the canvas
+      focusOn(chain);
+    }
+
+    // Everything reachable from node through visible links, in either direction,
+    // any number of steps. Follows the edge filter, so "Supersedes Chains Only"
+    // gives just the supersede history.
+    function chainOf(node) {
+      let chain = node;
+      let frontier = node;
+      while (frontier.length) {
+        const edges = frontier.connectedEdges().filter(e =>
+          isShown(e) && isShown(e.source()) && isShown(e.target())
+        );
+        const next = edges.connectedNodes().difference(chain);
+        chain = chain.union(edges).union(next);
+        frontier = next;
+      }
+      return chain;
+    }
+
+    function fillChips(container, nodes) {
+      container.innerHTML = "";
+      if (!nodes.length) {
+        container.innerHTML = '<span style="color: var(--muted); font-size: 12px;">None</span>';
+        return;
+      }
+      nodes.forEach(n => {
+        const chip = document.createElement("span");
+        chip.className = "link-chip";
+        chip.textContent = n.id();
+        chip.title = n.data("raw").decision;
+        chip.onclick = () => openNode(n.id());
+        container.appendChild(chip);
+      });
+    }
+
+    // View to return to when the details close (null when nothing to restore)
+    let savedView = null;
+
+    // Close the drawer and clear highlighting. restore=false when the layout
+    // has changed (filters, grouping, reset), so the old view no longer applies.
+    function closeDetails(restore = true) {
+      cy.elements().removeClass("dimmed highlighted selected");
+      document.getElementById("drawer").classList.remove("open");
+      cy.resize(); // canvas widens again
+      if (restore && savedView) {
+        cy.stop(true);
+        cy.animate({
+          zoom: savedView.zoom,
+          pan: savedView.pan,
+          duration: 350,
+          easing: "ease-in-out-cubic"
+        });
+      }
+      savedView = null;
+    }
+
+    // Pan and zoom so the given elements fit, without zooming in past MAX_FOCUS_ZOOM
+    // (a node with no links would otherwise fill the screen).
+    const MAX_FOCUS_ZOOM = 1.3;
+    function focusOn(eles) {
+      if (!eles.length) return;
+      const pad = 60;
+      const bb = eles.boundingBox();
+      const w = cy.width();
+      const h = cy.height();
+      const fitZoom = Math.min((w - 2 * pad) / bb.w, (h - 2 * pad) / bb.h);
+      const zoom = Math.max(cy.minZoom(), Math.min(fitZoom, MAX_FOCUS_ZOOM));
+      const cx = bb.x1 + bb.w / 2;
+      const cy0 = bb.y1 + bb.h / 2;
+      cy.stop(true);
+      cy.animate({
+        zoom,
+        pan: { x: w / 2 - zoom * cx, y: h / 2 - zoom * cy0 },
+        duration: 350,
+        easing: "ease-in-out-cubic"
+      });
+    }
+
+    function applyFilters() {
+      const query = document.getElementById("search").value.trim().toLowerCase();
+      const status = document.getElementById("statusFilter").value;
+      const category = categorySelect.value;
+      const edgeMode = document.getElementById("edgeFilter").value;
+
+      cy.elements().style("display", "element");
+
+      if (edgeMode === "supersedes") {
+        cy.edges('[type != "supersedes"]').style("display", "none");
+      }
+
+      // Pass 1: status, category and search
+      const passing = new Set();
+      decisionNodes().forEach(n => {
+        const raw = n.data("raw");
+        const matchesStatus = status === "all" || raw.kind === status;
+        const matchesCategory = category === "all" || raw.category === category;
+        const matchesQuery =
+          !query ||
+          raw.id.toLowerCase().includes(query) ||
+          raw.category.toLowerCase().includes(query) ||
+          raw.decision.toLowerCase().includes(query) ||
+          raw.background.toLowerCase().includes(query) ||
+          raw.source.toLowerCase().includes(query);
+        if (matchesStatus && matchesCategory && matchesQuery) passing.add(n.id());
+      });
+
+      // Pass 2: edge mode counts only edges to other nodes that passed
+      decisionNodes().forEach(n => {
+        let visible = passing.has(n.id());
+        if (visible && edgeMode !== "all") {
+          visible = n.connectedEdges().some(e =>
+            isShown(e) &&
+            passing.has(e.source().id()) &&
+            passing.has(e.target().id())
+          );
+        }
+        if (!visible) n.style("display", "none");
+      });
+
+      if (groupToggle.checked) {
+        // Hide empty lanes, then re-pack the remaining ones
+        cy.nodes(".group").forEach(g => {
+          if (!g.children().some(isShown)) g.style("display", "none");
+        });
+        savedView = null; // lanes are re-packed and refit, so the old view is stale
+        layoutLanes();
+      }
+    }
+
+    // One horizontal lane per category, in Categories-table order.
+    // Columns are the dates still visible, so time reads left to right in every lane
+    // and lanes line up; decisions sharing a date and category stack vertically.
+    function layoutLanes() {
+      const visible = decisionNodes().filter(isShown);
+      const ranks = [...new Set(visible.map(n => n.data("raw").date_rank))].sort((a, b) => a - b);
+      const column = new Map(ranks.map((r, i) => [r, i]));
+      const positions = {};
+      let y = 0;
+
+      RAW_DATA.categories.forEach(cat => {
+        const members = visible
+          .filter(n => n.data("raw").category === cat)
+          .sort((a, b) =>
+            a.data("raw").date_rank - b.data("raw").date_rank || a.id().localeCompare(b.id())
+          );
+        if (!members.length) return;
+
+        const stackHeight = new Map();
+        let tallest = 1;
+        members.forEach(n => {
+          const col = column.get(n.data("raw").date_rank);
+          const level = stackHeight.get(col) || 0;
+          stackHeight.set(col, level + 1);
+          tallest = Math.max(tallest, level + 1);
+          positions[n.id()] = { x: col * LANE.colWidth, y: y + level * LANE.rowHeight };
+        });
+        y += tallest * LANE.rowHeight + LANE.gap;
+      });
+
+      visible.layout({
+        name: "preset",
+        positions: n => positions[n.id()],
+        fit: false,
+        animate: false
+      }).run();
+      cy.fit(cy.elements(":visible"), 40); // includes lane labels
+    }
+
+    function setGrouping(on) {
+      closeDetails(false);
+
+      if (on) {
+        cy.add(RAW_DATA.categories.map(c => ({
+          group: "nodes",
+          data: { id: groupId(c), label: c },
+          classes: "group"
+        })));
+        decisionNodes().forEach(n => n.move({ parent: groupId(n.data("raw").category) }));
+        applyFilters(); // also lays out the lanes
+      } else {
+        decisionNodes().move({ parent: null });
+        cy.remove(cy.nodes(".group"));
+        applyFilters();
+        cy.layout(DAGRE_LAYOUT).run();
+      }
+    }
+
+    cy.on("tap", "node", evt => openNode(evt.target.id()));
+    // Click on empty canvas, the ✕ button or Esc: close and return to the earlier view
+    cy.on("tap", evt => {
+      if (evt.target === cy) closeDetails();
+    });
+
+    document.getElementById("closeDrawer").onclick = () => closeDetails();
+
+    document.addEventListener("keydown", evt => {
+      if (evt.key === "Escape" && document.getElementById("drawer").classList.contains("open")) {
+        closeDetails();
+      }
+    });
+
+    document.getElementById("resetBtn").onclick = () => {
+      document.getElementById("search").value = "";
+      document.getElementById("statusFilter").value = "all";
+      categorySelect.value = "all";
+      document.getElementById("edgeFilter").value = "all";
+      // Back to the default view: grouped by category
+      if (!groupToggle.checked) {
+        groupToggle.checked = true;
+        setGrouping(true);
+      } else {
+        closeDetails(false);
+        applyFilters(); // re-lays out the lanes and fits
+      }
+    };
+
+    groupToggle.addEventListener("change", () => setGrouping(groupToggle.checked));
+    setGrouping(groupToggle.checked); // grouped by default
+
+    // Hover tooltip
+    const tooltip = document.getElementById("tooltip");
+
+    function tooltipContent(node) {
+      const wrap = document.createElement("div");
+      const head = document.createElement("div");
+      head.className = "tt-head";
+      const add = (parent, tag, cls, text) => {
+        const el = document.createElement(tag);
+        el.className = cls;
+        el.textContent = text;
+        parent.appendChild(el);
+        return el;
+      };
+
+      const d = node.data("raw");
+      if (!d) {
+        // Category lane box
+        const shown = node.children().filter(isShown).length;
+        add(head, "span", "tt-id", node.data("label"));
+        wrap.appendChild(head);
+        add(wrap, "div", "tt-date", `${shown} decision${shown === 1 ? "" : "s"} shown`);
+        return wrap;
+      }
+
+      add(head, "span", "tt-id", d.id);
+      add(head, "span", "tt-date", d.date);
+      add(head, "span", `badge ${d.kind}`, d.kind);
+      add(head, "span", "badge category", d.category);
+      wrap.appendChild(head);
+      add(wrap, "div", "", d.decision);
+      add(wrap, "div", "tt-status", `Status: ${d.status}`);
+      const links = node.neighborhood("node").length;
+      add(wrap, "div", "tt-hint",
+        `${links} connected decision${links === 1 ? "" : "s"} · click for details`);
+      return wrap;
+    }
+
+    function placeTooltip(evt) {
+      const e = evt.originalEvent;
+      if (!e) return;
+      const pad = 14;
+      const { offsetWidth: w, offsetHeight: h } = tooltip;
+      let x = e.clientX + pad;
+      let y = e.clientY + pad;
+      if (x + w > window.innerWidth - 8) x = e.clientX - w - pad;
+      if (y + h > window.innerHeight - 8) y = e.clientY - h - pad;
+      tooltip.style.left = `${Math.max(8, x)}px`;
+      tooltip.style.top = `${Math.max(8, y)}px`;
+    }
+
+    cy.on("mouseover", "node", evt => {
+      tooltip.replaceChildren(tooltipContent(evt.target));
+      tooltip.style.display = "block";
+      placeTooltip(evt);
+    });
+    cy.on("mousemove", "node", placeTooltip);
+    cy.on("mouseout", "node", () => { tooltip.style.display = "none"; });
+    cy.on("pan zoom tapstart", () => { tooltip.style.display = "none"; });
+
+    document.getElementById("search").addEventListener("input", applyFilters);
+    document.getElementById("statusFilter").addEventListener("change", applyFilters);
+    categorySelect.addEventListener("change", applyFilters);
+    document.getElementById("edgeFilter").addEventListener("change", applyFilters);
+  </script>
+</body>
+
+</html>
