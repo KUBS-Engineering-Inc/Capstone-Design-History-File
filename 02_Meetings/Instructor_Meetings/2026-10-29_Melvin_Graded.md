@@ -6,6 +6,28 @@ First graded meeting with software TA
 
 ---
 
+## Summary
+
+- Melvin said the requirements use vague terms and should define measurable, testable criteria, including pass/fail thresholds for key requirements.
+- He asked whether the team had identified the riskiest parts and clarified the processing steps, and encouraged more technical detail.
+- He suggested comparing one or two design options and documenting the selection, rationale, and fallback.
+- He hoped all team members would present at a future meeting.
+
+## Implications
+
+**M2: Research & Design Planning** includes developing design plans and testing high-risk algorithms. Melvin’s feedback led to revisions planned for Progress Report 2: make requirements quantifiable and verifiable, add technical detail and a high-level timeline to concept development, clarify the preliminary design configuration and testing plan, and shorten the preliminary risk section. The notes do not identify changes to the M2 deliverables.
+
+## Action Items
+
+| Person | Action Items |
+| --- | --- |
+| Baoze | Update Progress Report 2 requirements so each has quantifiable and verifiable numbers.<br>Email Melvin the DHF repository link, highlighting where Milestones 1 and 2 are and explaining their purpose.<br>Book future meetings with Melvin. |
+| Kyle | Shorten the preliminary risk section in Progress Report 2. |
+| Ursula | Work on M2: Research & Design Planning |
+| Seaya | Add technical considerations and a very high-level timeline overview to the concept development section of Progress Report 2.<br>Add specifics to the preliminary design configuration and testing sections, including exactly what will be tested and how. |
+
+## Notes
+
 - seaya describes our project
 - Flagging that we've used vague terminology in our requirements, they need to be testable.
   - can't just say we'll "handle" something, must define what accurate means, etc.
