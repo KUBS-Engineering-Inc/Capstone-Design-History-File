@@ -4,6 +4,29 @@
 
 ---
 
+## Summary
+
+- Dr. McDonald said both the Referral System and Patient Hand-off ideas could fit within the capstone scope.
+- For the Referral System, the notes identify data access, synthetic-data reliability, and validation as questions to resolve.
+- For Patient Hand-off, the notes identify extracting key information from lengthy clinical records and assessing whether important information is missed as challenges.
+- The notes say a biomedical theme is required and describe Medical Supply Chain Disruption as having a clearer technical application and IP transfer.
+- Dr. McDonald suggested consulting Dr. Smith for technical feedback and asking Kyle’s aunt about other stakeholders and data availability.
+
+## Implications
+
+This meeting took place before the team chose a project and created its milestone plan, so its feedback is recorded as project-selection context and is not mapped to a milestone.
+
+## Action Items
+
+| Person | Action Items |
+| --- | --- |
+| Baoze | No owner or action specified in the notes. |
+| Kyle | Follow-ups mentioned: consult Dr. Smith for technical feedback; ask Kyle’s aunt about other interested stakeholders and data availability. The notes do not assign an owner or confirm these as actions. |
+| Ursula | No owner or action specified in the notes. |
+| Seaya | No owner or action specified in the notes. |
+
+## Notes
+
 ## Kyle talks about the two ideas
 * Referral System
    * Pitch this to Dr. Smith, he will understand the scope

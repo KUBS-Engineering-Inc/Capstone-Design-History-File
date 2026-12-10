@@ -6,6 +6,30 @@ Graded meeting with McDonald
 
 ---
 
+## Summary
+
+- The team reported that it could not capture DICOM recordings, had reconstructed the Doppler waveform successfully, and had a new UI flow.
+- Kyle had identified error and transition states for testing; the team recorded them, with Seaya recording their timestamps.
+- The team said it had modules for test cases and a semi-unified framework to run them.
+- The team reported researcher status at McMaster but said it was not yet recognized as “Inventors.” It could obtain more data, though none was technically needed at that point.
+- Dr. McDonald said the POC demo should cover the team’s progress, findings, and next steps from January to April, with emphasis on the proposed solution and feasibility risks.
+- He said a video showing the team’s work and its output would help explain progress; he was satisfied with a clear account of what the team learned and its next steps.
+- He said repeating background information would be fine for him and that he could defer questions to Dr. Smith.
+- Dr. McDonald said the work looked good.
+
+## Implications
+
+**M4: Final Implementation Plan** includes the POC demo on December 3 and Progress Report 3 on December 11. Dr. McDonald’s feedback suggests showing a concrete output, explaining what the team learned, and presenting a credible January-to-April plan, including the proposed solution and feasibility risks. The reported test modules, edge and transition cases, and reconstructed Doppler waveform can inform the final design and demo. The team could not capture DICOM recordings, so the current design is based on MP4 input unless stakeholders or supervisors provide an update.
+
+## Action Items
+
+| Person | Action Items |
+| --- | --- |
+| Baoze | Prepare POC demo content. |
+| Kyle | Prepare POC demo content. |
+| Ursula | Prepare POC demo content. |
+| Seaya | Prepare POC demo content. |
+
 # Agenda
 
 - Say hello

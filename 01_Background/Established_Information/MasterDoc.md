@@ -67,6 +67,7 @@ The software processes ultrasound recordings in two primary views, treating each
 - **Target Hardware:** NVIDIA rtxA5000 GPU and Xeon w-2245 CPU, 32 GB RAM.
 - **Fallback Hardware:** Must support fallback for lower-end systems.
 - **Language/Framework:** Python-based integration.
+- **Deployment:** Local Python application.
 - **Video Library:** OpenCV for now (research standard). Move to PyAV only if we later need its finer control over FFmpeg or libraries unavailable in OpenCV.
 
 ### 2.2 Input Data Specifications
@@ -137,11 +138,13 @@ The software processes ultrasound recordings in two primary views, treating each
 - **Code Ownership:** The university now owns PhysioMerge. Taha is no longer the code owner; PM code access goes through MILO.
 - **IP & Supervision:**
   - McMaster University will officially consider the team "Inventors" (a university term with formal meaning) of our software, which is separate from PM.
+  - As of 2026-11-26, the team reported being researchers at McMaster, but not yet recognized as "Inventors."
   - Any work that applies to PM is done with Taha, under his supervision.
   - The team signs a form stating it did not invent PM.
 
 ### 2.6 Validation & Testing Baseline
 
+- **Requirement Verification:** Each requirement must include quantifiable and verifiable criteria.
 - **Legacy Software Comparison:** Outputs will be tested against the "Danny Green" software.
   - _Note on Danny Green:_ Written in Fortran ("4tran"), capable of perpendicular diameter measurement, but **cannot** do cross-sectional area (CSA).
   - The CD box at the top of Danny Green does not display accurate values.

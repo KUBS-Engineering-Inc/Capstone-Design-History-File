@@ -4,6 +4,29 @@
 
 ---
 
+## Summary
+
+- For the family-document helper idea, Dr. Smith emphasized confidentiality and said the company’s involvement and IP expectations could affect whether the project was viable.
+- For the ASL signing idea, he said hardware use was acceptable, but advised against adding an IMU merely to make the project harder; he also raised the difficulty of finding or training a suitable model.
+- Dr. Smith described how supervisors select teams and suggested using a “bio card” to present the team’s strengths.
+- He encouraged using LLMs to assist with drafting, proofreading, coding, and checking deliverables.
+- He emphasized transparency about AI use and accountability for its outputs.
+
+## Implications
+
+This meeting took place before the team chose a project and created its milestone plan, so its project ideas and advice are recorded as selection-stage context and are not mapped to a milestone.
+
+## Action Items
+
+| Person | Action Items |
+| --- | --- |
+| Baoze | No action items assigned. |
+| Kyle | No action items assigned. |
+| Ursula | No action items assigned. |
+| Seaya | No action items assigned. |
+
+## Notes
+
 * family doc helper
   * confidentiality and make sure that is done right
   * cant just have ai wrapper

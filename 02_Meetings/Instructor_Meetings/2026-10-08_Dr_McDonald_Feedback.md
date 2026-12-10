@@ -4,6 +4,31 @@
 
 ---
 
+## Summary
+
+- Dr. McDonald said the project was on a good track and advised following Dr. Smith’s expectations.
+- He suggested mapping out the team’s approach to the problem and including a high-level risk analysis in Progress Report 2.
+- He described Progress Report 2 as explaining what a solution could look like and why, including its theory or mathematics, rather than reporting completed work.
+- He said testing will change as the project moves from October/November toward February/March, and suggested asking Dr. Smith whether the team should keep its current waterfall approach or work more iteratively.
+- For the POC demo, he said to show the work completed, its outcomes, and how those results inform decisions and plans for the next term.
+- He described graded meetings as informal discussions focused on progress, supporting evidence, and plans grounded in software engineering principles; visuals are optional.
+- He said responsiveness to feedback and design iteration likely would not apply to the next graded meeting’s rubric.
+
+## Implications
+
+**M1: Preliminary Research & Design Inputs** includes Progress Report 2, due October 23. Dr. McDonald’s advice points toward explaining the planned solution and its rationale, including a high-level risk analysis, rather than presenting the work as already completed. The October 29 graded advisor meeting agenda is due October 22, so the team should account for it during M1 planning.
+
+## Action Items
+
+| Person | Action Items |
+| --- | --- |
+| Baoze | Work on M1: Preliminary Research & Design Inputs<br>Map out the team’s approach to the problem with Kyle. |
+| Kyle | Work on M1: Preliminary Research & Design Inputs<br>Map out the team’s approach to the problem with Baoze.<br>Prepare the high-level risk analysis for Progress Report 2. |
+| Ursula | Work on M1: Preliminary Research & Design Inputs<br>Prepare the agenda for the October 29 graded advisor meeting by October 22. |
+| Seaya | Work on M1: Preliminary Research & Design Inputs |
+
+## Notes
+
 - seaya describes our project to mcdonald
 - mcdonald thinks we're on a good track
 - adhere to what dr. smith wants to see and mcdonald says he'll be happy from the ibio side
