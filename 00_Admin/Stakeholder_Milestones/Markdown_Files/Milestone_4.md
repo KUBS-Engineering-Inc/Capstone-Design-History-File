@@ -40,11 +40,19 @@ The throwaway modules and their READMEs are in the [Capstone-Throwaway-Tests rep
 
 **Current approach.** The [`doppler_waveform` throwaway work](https://github.com/KUBS-Engineering-Inc/Capstone-Throwaway-Tests/tree/main/modules/doppler_waveform) thresholds the grayscale Doppler region, removes small speckles, and tracks waveform pixels by column. The original uppermost-pixel maximum trace was revised after feedback: mean velocity, and therefore flow, now uses the intensity-weighted mean row, where brighter pixels contribute more. Maximum velocity is retained as a separate output. Short internal gaps can be interpolated; longer and edge gaps remain missing. The selected mean-velocity decision is recorded in [DL-110](../../../00_Admin/Decision_Log.md#dl-110).
 
-**What the tests established and what remains.** In a cross-check against FloWave.US on two clean sample images, the weighted mean differed by −1.8% and +0.5%; max-envelope divided by two was 36–42% low in the comparison recorded in DL-110. Bad-signal images had much larger differences (36–50%), so more varied data and validation are needed. The throwaway test README still describes the earlier maximum-envelope implementation, while the later decision and iteration records describe the weighted-mean update. The comparison code and FloWave.US cross-check were on unmerged branches according to the Decision Log. Do not treat the cross-check as broad validation.
+**What the tests established and what remains.** In a cross-check against FloWave.US on two clean sample images, the weighted mean differed by −1.8% and +0.5%; max-envelope divided by two was 36–42% low in the comparison recorded in DL-110. Bad-signal images had much larger differences (36–50%), so more varied data and validation are needed. The comparison code and FloWave.US cross-check were on unmerged branches according to the Decision Log. Do not treat the cross-check as broad validation.
 
 ## UI Designs
 
-The team produced UI wireframes through Iteration 2. The Iteration 2 flow diagram is currently available in [the UI design folder](../../../../03_Design/02_Design_Decisions/02_UI_Designs/UI_Flow_Iteration2.png). **Additional wireframe images will be added manually here.** The designs incorporate the idea that users correct the search location/ROI and review flagged cases; they do not assume manual drawing of vessel walls. A full overlay prototype on FMD video was not completed this semester.
+The team produced UI wireframes through Iteration 2. The Iteration 2 flow diagram is currently available in [the UI design folder](../../../03_Design/02_Design_Decisions/02_UI_Designs/UI_Flow_Iteration2.png). It has also been added below:
+![UI Flow Iteration 2](../../../03_Design/02_Design_Decisions/02_UI_Designs/UI_Flow_Iteration2.png)
+
+This iteration is what guided the first GUI wireframes:
+![UI Wireframe Iteration 1](../../../03_Design/02_Design_Decisions/02_UI_Designs/UI_Wireframe_Iteration1.png)
+
+
+
+The designs incorporate the idea that users correct the search location/ROI and review flagged cases; they do not assume manual drawing of vessel walls. A full overlay prototype on FMD video was not completed this semester.
 
 ## Extensions and Further Exploration
 
@@ -60,7 +68,7 @@ These capabilities extend the core measurement workflow and should be treated as
 
 The intended integration is for PM to invoke our analysis as a standalone, command-driven tool. It would pass an ultrasound video to our code, run it from its own proxy folder, and ingest our output CSV through a PM reader. The CSV is the agreed direction; the exact schema and invocation details still need to be finalized.
 
-The team does not currently have direct access to the PhysioMerge source code. Discussions with Taha provided enough information to assess the basic workflow and feasibility: PM is command-driven, and a proxy folder can call our program and read its CSV output. This is a design understanding based on those discussions, not a completed integration or code-level verification. The existing [PhysioMerge integration specification in Milestone 1](Milestone_1.md#physiomerge-integration-spec) records the division of responsibility and remaining interface questions.
+The team is currently waiting for direct access permissions for the PhysioMerge source code. Discussions with Taha provided enough information to assess the basic workflow and feasibility: PM is command-driven, and a "proxy" folder can call our program and read its CSV output. This is a design understanding based on those discussions, not a completed integration or code-level verification. The existing [PhysioMerge integration specification in Milestone 1](Milestone_1.md#physiomerge-integration-spec) records the division of responsibility and remaining interface questions.
 
 ## Semester-End Open Work
 
