@@ -21,7 +21,7 @@ This meeting took place before the team chose a project and created its mileston
 | Person | Action Items |
 | --- | --- |
 | Baoze | No owner or action specified in the notes. |
-| Kyle | Follow-ups mentioned: consult Dr. Smith for technical feedback; ask Kyle’s aunt about other interested stakeholders and data availability. The notes do not assign an owner or confirm these as actions. |
+| Kyle | Ask Kavita about other interested stakeholders and data availability. |
 | Ursula | No owner or action specified in the notes. |
 | Seaya | No owner or action specified in the notes. |
 
