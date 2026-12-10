@@ -8,9 +8,9 @@ This Design History File is the authoritative record of our engineering design p
 
 ## How to Use This DHF
 
-1. Start with the newest Gantt chart in `00_Admin/Project_Plan/` (listed in its README) for project status
-2. Check `08_Design_Reviews/` for the latest discussion document
-3. Use `00_Admin/Decision_Log.md` to trace important decisions to their evidence. An interactive version is [here](https://kubs-engineering-inc.github.io/Capstone-Design-History-File/decision_log_graph.html).
+1. Start with `00_Admin/Project_Plan/Gantt_Chart.md` for the current schedule; the dated chart history is listed in `00_Admin/Project_Plan/README.md`.
+2. Use `00_Admin/Decision_Log.md` to trace important decisions to their evidence. An interactive version is [here](https://kubs-engineering-inc.github.io/Capstone-Design-History-File/decision_log_graph.html).
+3. Check `00_Admin/Iteration_Log.md` for the project iteration history and `00_Admin/Team_Roles_and_Leadership.md` for role assignments.
 
 ## Folder Structure
 
@@ -29,9 +29,11 @@ This Design History File is the authoritative record of our engineering design p
 ## What's in Each Folder
 
 - **`00_Admin/`**: project management.
-  - `Project_Plan/`: the fall work breakdown, with task IDs (F, D, L, T, G) and the milestone mapping.
+  - `Project_Plan/`: `Gantt_Chart.md` points to the current schedule; dated charts preserve schedule history, and the fall work breakdown defines task IDs (F, D, L, T, G) and milestone mapping.
   - `Stakeholder_Milestones/`: milestone plans as Markdown (`Markdown_Files/`) and the PDFs generated from them (`PDF_Outputs/`, built automatically, don't edit).
   - `Env_Testing/`: environment tests.
+  - `Decision_Log.md`: project decisions and their evidence; an interactive version is linked above.
+  - `Iteration_Log.md`: project iteration history.
   - `ToolsInstallationGuide.md`: tools and packages to install.
   - `Team_Roles_and_Leadership.md`: role allocation, milestone leads, how roles shifted and how coordination was handled.
 - **`01_Background/`**: project facts and research.
@@ -65,3 +67,4 @@ Examples:
 |------|---------|---------|
 | 2026-09-14 | 1.0 | Initial DHF structure created |
 | 2026-11-16 | 1.1 | Added folder contents and related repositories sections |
+| 2026-12-09 | 1.2 | Updated project schedule and administration references |
