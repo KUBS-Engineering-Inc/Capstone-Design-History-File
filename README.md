@@ -8,7 +8,9 @@ This Design History File is the authoritative record of our engineering design p
 
 ## How to Use This DHF
 
-1. Start with [`03_Design/03_Design_Review/Current_Design_State.md`](03_Design/03_Design_Review/Current_Design_State.md) for the current design state, open questions and next steps.
+**Current design state:** [`Current_Design_State.md`](03_Design/03_Design_Review/Current_Design_State.md) summarizes where the design stands, recent changes, open questions and next steps.
+
+1. Read `Current_Design_State.md` first (see above).
 2. See `00_Admin/Project_Plan/Gantt_Chart.md` for the current schedule; the dated chart history is listed in `00_Admin/Project_Plan/README.md`.
 3. Use `00_Admin/Decision_Log.md` to trace important decisions to their evidence. An interactive version is [here](https://kubs-engineering-inc.github.io/Capstone-Design-History-File/decision_log_graph.html).
 4. Check `00_Admin/Iteration_Log.md` for the project iteration history and `00_Admin/Team_Roles_and_Leadership.md` for role assignments.
@@ -45,7 +47,9 @@ This Design History File is the authoritative record of our engineering design p
 - **`03_Design/`**: design work.
   - `01_Concept_Generation/`: brainstorming and milestone planning.
   - `02_Design_Decisions/`: design decisions and their reasoning; `01_Throwaway_Tests/` summarizes the throwaway tests.
-- **`04_Deliverables/`**: course submissions (team charter, approval form, progress reports).
+  - `02_Design_Decisions/02_UI_Designs/`: UI flow and wireframe iterations with feedback.
+  - `03_Design_Review/`: `Current_Design_State.md`, the design review discussion document (current design, open questions, next steps), updated before each instructor meeting.
+- **`04_Deliverables/`**: course submissions (team charter, approval form, disciplinary focus justification, progress reports, POC demo deck) and graded feedback records (e.g. `2026-12-04_PR2_Feedback.md`).
 - **`scripts/`**: helper scripts used by the GitHub Actions (e.g. updating the folder table above).
 - **`.agents/`, `.claude/`**: instructions for AI assistants working in this repo.
 
@@ -69,3 +73,4 @@ Examples:
 | 2026-09-14 | 1.0 | Initial DHF structure created |
 | 2026-11-16 | 1.1 | Added folder contents and related repositories sections |
 | 2026-12-09 | 1.2 | Updated project schedule and administration references |
+| 2026-12-10 | 1.3 | Updated folder contents section and pointed to the current design state |
