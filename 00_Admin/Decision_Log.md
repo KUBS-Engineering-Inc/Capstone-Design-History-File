@@ -188,6 +188,7 @@ These read like decisions but don't fully meet the definition: they're advice, t
 2. **Doppler timeline (D4)** is assumed to be solved by index ÷ fps ([DL-063](#dl-063)). No module confirms that the on-screen sweep matches frame time.
 3. **Max envelope in code:** [DL-110](#dl-110) keeps the max envelope, but `doppler_waveform` on `main` produces only the weighted mean. The max envelope exists on the unmerged `compare_velocity` branch.
 4. **FloWave.US cross-check** ([DL-110](#dl-110)) is on the unmerged `compare_velocity` and `flowave-crosscheck` branches of the throwaway repo.
+5. **PR2 resubmission requirements** (`04_Deliverables/5P06_Team12_ProgressReport2_Resubmission.pdf`, 2026-11-12) predate later decisions. F.3.1 computes mean velocity as peak ÷ 2, which [DL-101](#dl-101) and [DL-110](#dl-110) replaced. F.4.1 lets the user replace the automated wall position, which [DL-094](#dl-094) replaced. F.1.2 repeats the text of F.1.1.
 
 ## Revision History
 
@@ -197,3 +198,4 @@ These read like decisions but don't fully meet the definition: they're advice, t
 | 2026-12-07 | 0.2     | Removed project selection and pre-project items and renumbered. Clarified the Z box, lumen and ROI box decisions. Added the weighted-mean velocity method and user flags during processing. Resolved the ECG, bad data, velocity and envelope conflicts. Added the phantom as CSA ground truth |
 | 2026-12-08 | 0.3     | Added a Category column and a Categories table                                                                                                                                                                                                          |
 | 2026-12-09 | 0.4     | Added an anchor to every row and linked every decision ID reference to its row |
+| 2026-12-10 | 0.5     | Added the PR2 resubmission requirements that predate later decisions to Gaps and Conflicts |

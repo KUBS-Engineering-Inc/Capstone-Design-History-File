@@ -15,16 +15,21 @@ First graded meeting with software TA
 
 ## Implications
 
-**M2: Research & Design Planning** includes developing design plans and testing high-risk algorithms. Melvin’s feedback led to revisions planned for Progress Report 2: make requirements quantifiable and verifiable, add technical detail and a high-level timeline to concept development, clarify the preliminary design configuration and testing plan, and shorten the preliminary risk section. The notes do not identify changes to the M2 deliverables.
+**M2: Research & Design Planning** includes developing design plans and testing high-risk algorithms. Melvin’s feedback led to revisions planned for Progress Report 2: make requirements quantifiable and verifiable, add technical detail and a high-level timeline to concept development, clarify the preliminary design configuration and testing plan, and shorten the preliminary risk section. The notes do not identify changes to the M2 deliverables. The team updated Progress Report 2 in response: the resubmission (2026-11-12) gives every requirement numeric pass/fail verification criteria.
 
 ## Action Items
 
-| Person | Action Items |
-| --- | --- |
-| Baoze | Update Progress Report 2 requirements so each has quantifiable and verifiable numbers.<br>Email Melvin the DHF repository link, highlighting where Milestones 1 and 2 are and explaining their purpose.<br>Book future meetings with Melvin. |
-| Kyle | Shorten the preliminary risk section in Progress Report 2. |
-| Ursula | Work on M2: Research & Design Planning |
-| Seaya | Add technical considerations and a very high-level timeline overview to the concept development section of Progress Report 2.<br>Add specifics to the preliminary design configuration and testing sections, including exactly what will be tested and how. |
+PR2R = [`5P06_Team12_ProgressReport2_Resubmission.pdf`](../../04_Deliverables/5P06_Team12_ProgressReport2_Resubmission.pdf), resubmitted 2026-11-12. The original submission is [`5P06_Team12_ProgressReport2.pdf`](../../04_Deliverables/5P06_Team12_ProgressReport2.pdf). The TA's rubric feedback on PR2 and the response to it are in [`2026-12-04_PR2_Feedback.md`](../../04_Deliverables/2026-12-04_PR2_Feedback.md).
+
+| Person | Action Item | Status | Outcome |
+| --- | --- | --- | --- |
+| Baoze | Update Progress Report 2 requirements so each has quantifiable and verifiable numbers. | Done | Updated the progress report to include numbers. PR2R Appendix A: every requirement now has a Verification list with numeric pass/fail criteria (e.g. F.1.7 correct target on ≥ 99% of annotated frames; NF.7.2 median of 10 cold launches ≤ 5 s). |
+| Baoze | Email Melvin the DHF repository link, highlighting where Milestones 1 and 2 are and explaining their purpose. | Not recorded | — |
+| Baoze | Book future meetings with Melvin. | Done | Met Melvin on [2026-11-12](2026-11-12_Melvin.md) and [2026-11-26](2026-11-26_Melvin_Graded.md). |
+| Kyle | Shorten the preliminary risk section in Progress Report 2. | Done | PR2R Preliminary Risk Analysis: health and safety cut to the ultrasound gel allergy risk; the standards list moved to Appendix C, Table C1; the ethics section trimmed. |
+| Ursula | Work on M2: Research & Design Planning | Not recorded | — |
+| Seaya | Add technical considerations and a very high-level timeline overview to the concept development section of Progress Report 2. | Done | PR2R Concept Generation and Feasibility Analysis: names the approaches ruled out (YOLO object detection, temporal variance) in favour of contour-based window segmentation, and adds the fall timeline (October inputs, November throwaway tests and wireframes, December POC; Appendix B, Figure B1). |
+| Seaya | Add specifics to the preliminary design configuration and testing sections, including exactly what will be tested and how. | Done | PR2R Preliminary Design Configuration and Testing: describes the lumen extractor throwaway test (darkness-threshold sweep around the Doppler cursor) and the test harness comparing outputs to Danny Green or technician measurements (Appendix B, Figure B3). |
 
 ## Notes
 
