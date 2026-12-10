@@ -1,0 +1,5 @@
+Generative AI is used to format raw meeting notes into markdown files, and then used to summarize the meetings into a Summary and Action Items.
+
+It is also used in skills to automatically update a context-retaining MasterDoc.
+
+Durign the Fall semester, AI was also used to generate throwaway tests to verify that the building blocks of our final code submission.
