@@ -8,12 +8,11 @@ This Design History File is the authoritative record of our engineering design p
 
 ## How to Use This DHF
 
-**Current design state:** [`Current_Design_State.md`](03_Design/03_Design_Review/Current_Design_State.md) summarizes where the design stands, recent changes, open questions and next steps.
-
-1. Read `Current_Design_State.md` first (see above).
-2. See `00_Admin/Project_Plan/Gantt_Chart.md` for the current schedule; the dated chart history is listed in `00_Admin/Project_Plan/README.md`.
-3. Use `00_Admin/Decision_Log.md` to trace important decisions to their evidence. An interactive version is [here](https://kubs-engineering-inc.github.io/Capstone-Design-History-File/decision_log_graph.html).
-4. Check `00_Admin/Iteration_Log.md` for the project iteration history and `00_Admin/Team_Roles_and_Leadership.md` for role assignments.
+1. Start with [`03_Design/03_Design_Review/Current_Design_State.md`](03_Design/03_Design_Review/Current_Design_State.md) for where the design stands, recent changes, open questions and next steps.
+2. See [`00_Admin/Project_Plan/Gantt_Chart.md`](00_Admin/Project_Plan/Gantt_Chart.md) for the current schedule.
+3. Use [`00_Admin/Decision_Log.md`](00_Admin/Decision_Log.md) to trace important decisions to their evidence. An interactive version is [here](https://kubs-engineering-inc.github.io/Capstone-Design-History-File/decision_log_graph.html).
+4. Check [`00_Admin/Iteration_Log.md`](00_Admin/Iteration_Log.md) for the project iteration history.
+5. See [`00_Admin/Team_Roles_and_Leadership.md`](00_Admin/Team_Roles_and_Leadership.md) for role assignments.
 
 ## Folder Structure
 
@@ -73,4 +72,4 @@ Examples:
 | 2026-09-14 | 1.0 | Initial DHF structure created |
 | 2026-11-16 | 1.1 | Added folder contents and related repositories sections |
 | 2026-12-09 | 1.2 | Updated project schedule and administration references |
-| 2026-12-10 | 1.3 | Updated folder contents section and pointed to the current design state |
+| 2026-12-10 | 1.3 | Updated folder contents section, pointed to the current design state and linked each How to Use file |
