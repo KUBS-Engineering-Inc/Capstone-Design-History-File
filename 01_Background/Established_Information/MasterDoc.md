@@ -152,6 +152,10 @@ The software processes ultrasound recordings in two primary views, treating each
   - Users choose the ROI that is analyzed but have no control over vessel wall detection.
   - Liz knows the Danny Green software.
 - **Test Data:** A specific test dataset with a ground truth is being designed. The UI prototype will initially be tested specifically on Flow-Mediated Dilation (FMD) video.
+- **CSA Ground Truth:** A phantom with known dimensions.
+  - As of 2026-12-07, Taha has asked about access to a phantom and is waiting on a response.
+  - If one isn't available, the team will make its own with Leela.
+- **Operator:** Only Taha operates the ultrasound for now. Operator variability (inter- or intra-operator) doesn't affect our measurements.
 - **Ethics & Data Access:** A proposal to add the team to Taha's study has been submitted to HiREB (Hamilton Integrated Research Ethics Board). The team is expected to be officially on the study by 2026-11-30. After that, the team can use data from other participants and publish (e.g. at undergrad conferences). Until then, nothing can be published.
 - **Data Collection:** Team members can take part as subjects and as experimenters. Taha runs the experiment; helpers run the tilt table or the charting software. Sessions are booked through the lab calendar, 6am to noon.
 
@@ -162,3 +166,7 @@ The software processes ultrasound recordings in two primary views, treating each
 - **Focus Marker:** A pink marker on the right side of the ultrasound video shows the focus, i.e. the depth with the most focus. Relevance to our analysis is unclear.
 - **Doppler Gate Size:** The Doppler sample gate (cursor) can be made very small. Taha has not tested how small.
 - **Ultrasound Expertise:** Dr. Baraa is the lab's most experienced ultrasound user.
+- **Applications Beyond Research (per Taha, 2026-12-07):** Not in scope.
+  - Faster clinical scans. Technicians currently measure artery width by hand with the scanner's annotation tools, calculate CSA assuming a perfect circle, and annotate velocity manually over only a few waves, all with a mouse or trackball.
+  - AI/ML training data. Turning clinical video into tabular data (with PhysioMerge) gives cleaner, more physiologically meaningful training data without human judgement errors.
+  - Time savings. Automation frees technicians to see more patients and makes large backlogs of ultrasound videos workable.
